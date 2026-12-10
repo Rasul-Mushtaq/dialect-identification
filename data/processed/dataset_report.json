@@ -1,0 +1,191 @@
+{
+  "config": {
+    "min_words": 3,
+    "normalize_taa_marbuta": false,
+    "random_state": 42,
+    "split_ratios": {
+      "train": 0.8,
+      "val": 0.1,
+      "test": 0.1
+    },
+    "silver_quality_filters": {
+      "only_high_subset": true,
+      "min_iraqi_score": 0.85,
+      "min_madar_signal": 0.9,
+      "exclude_toxic": true,
+      "exclude_latin": true
+    },
+    "class_balancing": {
+      "mode": "none",
+      "cap": null,
+      "min_floor": 0
+    }
+  },
+  "sources": [
+    {
+      "source_file": "data\\raw\\factlogic__iraqi-arabic-dialect-corpus-v2\\high__train.parquet",
+      "raw_rows": 332576,
+      "silver_filter": {
+        "before_silver_filter": 332576,
+        "removed_non_high_subset": 0,
+        "removed_toxic": 1630,
+        "removed_has_latin": 3681,
+        "removed_low_iraqi_score": 91022,
+        "removed_low_madar_signal": 9061,
+        "after_silver_filter": 227182
+      },
+      "mapped_rows": 227182,
+      "dropped_counts": {},
+      "unmapped_counts": {},
+      "resolved_columns": {
+        "text": "text",
+        "label": "subdialect_hint",
+        "governorate": null
+      }
+    },
+    {
+      "source_file": "data\\raw\\hussainhadi__Iraqi-Arabic-NLP-Toolkit-IANLP\\file__corpus__annotated__iraqi_corpus.parquet",
+      "raw_rows": 0,
+      "mapped_rows": 0,
+      "skipped_reason": "empty_table"
+    },
+    {
+      "source_file": "data\\raw\\hussainhadi__Iraqi-Arabic-NLP-Toolkit-IANLP\\file__corpus__test.parquet",
+      "raw_rows": 0,
+      "mapped_rows": 0,
+      "skipped_reason": "empty_table"
+    },
+    {
+      "source_file": "data\\raw\\hussainhadi__Iraqi-Arabic-NLP-Toolkit-IANLP\\file__corpus__train.parquet",
+      "raw_rows": 0,
+      "mapped_rows": 0,
+      "skipped_reason": "empty_table"
+    },
+    {
+      "source_file": "data\\raw\\hussainhadi__Iraqi-Arabic-NLP-Toolkit-IANLP\\file__corpus__validation.parquet",
+      "raw_rows": 0,
+      "mapped_rows": 0,
+      "skipped_reason": "empty_table"
+    },
+    {
+      "source_file": "data\\raw\\hussainhadi__Iraqi-Arabic-NLP-Toolkit-IANLP\\file__data__sentiment_dataset.parquet",
+      "raw_rows": 40,
+      "silver_filter": {
+        "before_silver_filter": 40,
+        "after_silver_filter": 40
+      },
+      "mapped_rows": 0,
+      "dropped_counts": {},
+      "unmapped_counts": {
+        "label='negative' | gov='<NULL>'": 14,
+        "label='positive' | gov='<NULL>'": 14,
+        "label='neutral' | gov='<NULL>'": 12
+      },
+      "resolved_columns": {
+        "text": "text",
+        "label": "label",
+        "governorate": null
+      }
+    }
+  ],
+  "class_counts_after_mapping": {
+    "baghdad": 142455,
+    "mosul": 25151,
+    "southern": 59576,
+    "middle_euphrates": 0
+  },
+  "short_or_empty_filtered_per_class": {
+    "baghdad": 36,
+    "mosul": 12,
+    "southern": 30,
+    "middle_euphrates": 0
+  },
+  "conflicting_cross_class_rows_removed": 0,
+  "deduplicated_removed_per_class": {
+    "baghdad": 0,
+    "mosul": 0,
+    "southern": 0,
+    "middle_euphrates": 0
+  },
+  "class_counts_before_balancing": {
+    "baghdad": 142419,
+    "mosul": 25139,
+    "southern": 59546,
+    "middle_euphrates": 0
+  },
+  "class_counts_after_balancing": {
+    "baghdad": 142419,
+    "mosul": 25139,
+    "southern": 59546,
+    "middle_euphrates": 0
+  },
+  "balanced_report": {
+    "mode": "none",
+    "cap": null,
+    "min_floor": 0,
+    "before": {
+      "baghdad": 142419,
+      "mosul": 25139,
+      "southern": 59546,
+      "middle_euphrates": 0
+    },
+    "after": {
+      "baghdad": 142419,
+      "mosul": 25139,
+      "southern": 59546,
+      "middle_euphrates": 0
+    },
+    "balanced_target_min_nonzero": {
+      "baghdad": 25139,
+      "mosul": 25139,
+      "southern": 25139,
+      "middle_euphrates": 25139
+    }
+  },
+  "final_class_counts": {
+    "baghdad": 142419,
+    "mosul": 25139,
+    "southern": 59546,
+    "middle_euphrates": 0
+  },
+  "missing_regions": [
+    "middle_euphrates"
+  ],
+  "underrepresented_regions": [
+    "mosul",
+    "southern",
+    "middle_euphrates"
+  ],
+  "splits": {
+    "train": {
+      "total": 181683,
+      "per_class": {
+        "baghdad": 113935,
+        "southern": 47637,
+        "mosul": 20111
+      }
+    },
+    "val": {
+      "total": 22710,
+      "per_class": {
+        "baghdad": 14242,
+        "southern": 5954,
+        "mosul": 2514
+      }
+    },
+    "test": {
+      "total": 22711,
+      "per_class": {
+        "baghdad": 14242,
+        "southern": 5955,
+        "mosul": 2514
+      }
+    }
+  },
+  "outputs": {
+    "interim": "data\\interim\\merged_clean.csv",
+    "train": "data\\processed\\train.csv",
+    "val": "data\\processed\\val.csv",
+    "test": "data\\processed\\test.csv"
+  }
+}

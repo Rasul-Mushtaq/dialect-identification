@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Jupyter / notebooks
+.ipynb_checkpoints/
+
+# Logs
+*.log
+!**/log.txt
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# Data / heavy artifacts (ignored by default so GitHub does not bloat)
+data/raw/*
+data/interim/*
+data/processed/*.csv
+*.parquet
+*.joblib
+*.pkl
+*.pt
+*.bin
+*.h5
+*.onnx
+*.safetensors
+
+# Explicitly allow small tracked docs/reports / directory placeholders.
+!data/processed/dataset_report.json
+!data/.gitkeep
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Misc
+*.tmp
+*.bak
+*.orig
